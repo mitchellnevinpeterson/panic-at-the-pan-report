@@ -510,94 +510,22 @@
     "label": "team-repository/firmware/vendor/es_framework/FrameworkSource/terminal.c"
   },
   {
-    "path": "source/integrated-firmware/PIC32-LCD/src/DeviceConfig.c",
-    "name": "DeviceConfig.c",
+    "path": "source/integrated-firmware/firmware/app/include/EventCheckWrapper.h",
+    "name": "EventCheckWrapper.h",
     "group": "integrated",
-    "label": "PIC32-LCD/src/DeviceConfig.c"
+    "label": "firmware/app/include/EventCheckWrapper.h"
   },
   {
-    "path": "source/integrated-firmware/PIC32-LCD/src/board.h",
-    "name": "board.h",
+    "path": "source/integrated-firmware/firmware/app/include/EventCheckers.h",
+    "name": "EventCheckers.h",
     "group": "integrated",
-    "label": "PIC32-LCD/src/board.h"
+    "label": "firmware/app/include/EventCheckers.h"
   },
   {
-    "path": "source/integrated-firmware/PIC32-LCD/src/display.c",
-    "name": "display.c",
+    "path": "source/integrated-firmware/firmware/bench/eink/IngredientSprites.h",
+    "name": "IngredientSprites.h",
     "group": "integrated",
-    "label": "PIC32-LCD/src/display.c"
-  },
-  {
-    "path": "source/integrated-firmware/PIC32-LCD/src/display_spi.h",
-    "name": "display_spi.h",
-    "group": "integrated",
-    "label": "PIC32-LCD/src/display_spi.h"
-  },
-  {
-    "path": "source/integrated-firmware/PIC32-LCD/src/heat_audio.c",
-    "name": "heat_audio.c",
-    "group": "integrated",
-    "label": "PIC32-LCD/src/heat_audio.c"
-  },
-  {
-    "path": "source/integrated-firmware/PIC32-LCD/src/heat_audio.h",
-    "name": "heat_audio.h",
-    "group": "integrated",
-    "label": "PIC32-LCD/src/heat_audio.h"
-  },
-  {
-    "path": "source/integrated-firmware/PIC32-LCD/src/heat_lcd.c",
-    "name": "heat_lcd.c",
-    "group": "integrated",
-    "label": "PIC32-LCD/src/heat_lcd.c"
-  },
-  {
-    "path": "source/integrated-firmware/PIC32-LCD/src/heat_lcd.h",
-    "name": "heat_lcd.h",
-    "group": "integrated",
-    "label": "PIC32-LCD/src/heat_lcd.h"
-  },
-  {
-    "path": "source/integrated-firmware/PIC32-LCD/src/lcd_bench.c",
-    "name": "lcd_bench.c",
-    "group": "integrated",
-    "label": "PIC32-LCD/src/lcd_bench.c"
-  },
-  {
-    "path": "source/integrated-firmware/PIC32-LCD/src/sizzle.h",
-    "name": "sizzle.h",
-    "group": "integrated",
-    "label": "PIC32-LCD/src/sizzle.h"
-  },
-  {
-    "path": "source/integrated-firmware/PIC32-LCD/src/st7789.c",
-    "name": "st7789.c",
-    "group": "integrated",
-    "label": "PIC32-LCD/src/st7789.c"
-  },
-  {
-    "path": "source/integrated-firmware/PIC32-LCD/src/st7789.h",
-    "name": "st7789.h",
-    "group": "integrated",
-    "label": "PIC32-LCD/src/st7789.h"
-  },
-  {
-    "path": "source/integrated-firmware/PIC32-LCD/src/ultrasonic.c",
-    "name": "ultrasonic.c",
-    "group": "integrated",
-    "label": "PIC32-LCD/src/ultrasonic.c"
-  },
-  {
-    "path": "source/integrated-firmware/PIC32-LCD/src/ultrasonic.h",
-    "name": "ultrasonic.h",
-    "group": "integrated",
-    "label": "PIC32-LCD/src/ultrasonic.h"
-  },
-  {
-    "path": "source/integrated-firmware/PIC32-LCD/src/ultrasonic_main.c",
-    "name": "ultrasonic_main.c",
-    "group": "integrated",
-    "label": "PIC32-LCD/src/ultrasonic_main.c"
+    "label": "firmware/bench/eink/IngredientSprites.h"
   },
   {
     "path": "source/integrated-firmware/firmware/bench/game_buttons/ButtonEInk.c",
@@ -702,24 +630,6 @@
     "label": "firmware/bench/game_sm/GameBenchConfig.h"
   },
   {
-    "path": "source/integrated-firmware/firmware/bench/game_sm/main.c",
-    "name": "main.c",
-    "group": "integrated",
-    "label": "firmware/bench/game_sm/main.c"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/bench/ingredient_eink/BenchBoard.c",
-    "name": "BenchBoard.c",
-    "group": "integrated",
-    "label": "firmware/bench/ingredient_eink/BenchBoard.c"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/bench/ingredient_eink/BenchBoard.h",
-    "name": "BenchBoard.h",
-    "group": "integrated",
-    "label": "firmware/bench/ingredient_eink/BenchBoard.h"
-  },
-  {
     "path": "source/integrated-firmware/firmware/bench/ingredient_eink/BenchCanvas.c",
     "name": "BenchCanvas.c",
     "group": "integrated",
@@ -730,48 +640,6 @@
     "name": "BenchCanvas.h",
     "group": "integrated",
     "label": "firmware/bench/ingredient_eink/BenchCanvas.h"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/bench/ingredient_eink/BenchModel.c",
-    "name": "BenchModel.c",
-    "group": "integrated",
-    "label": "firmware/bench/ingredient_eink/BenchModel.c"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/bench/ingredient_eink/BenchModel.h",
-    "name": "BenchModel.h",
-    "group": "integrated",
-    "label": "firmware/bench/ingredient_eink/BenchModel.h"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/bench/ingredient_eink/BenchWire.c",
-    "name": "BenchWire.c",
-    "group": "integrated",
-    "label": "firmware/bench/ingredient_eink/BenchWire.c"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/bench/ingredient_eink/BenchWire.h",
-    "name": "BenchWire.h",
-    "group": "integrated",
-    "label": "firmware/bench/ingredient_eink/BenchWire.h"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/bench/ingredient_eink/pic1_main.c",
-    "name": "pic1_main.c",
-    "group": "integrated",
-    "label": "firmware/bench/ingredient_eink/pic1_main.c"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/bench/ingredient_eink/pic2_main.c",
-    "name": "pic2_main.c",
-    "group": "integrated",
-    "label": "firmware/bench/ingredient_eink/pic2_main.c"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/bench/joystick_servo_2/BenchConfig.h",
-    "name": "BenchConfig.h",
-    "group": "integrated",
-    "label": "firmware/bench/joystick_servo_2/BenchConfig.h"
   },
   {
     "path": "source/integrated-firmware/firmware/bench/joystick_servo_2/Follower.c",
@@ -786,12 +654,6 @@
     "label": "firmware/bench/joystick_servo_2/Follower.h"
   },
   {
-    "path": "source/integrated-firmware/firmware/bench/joystick_servo_2/main.c",
-    "name": "main.c",
-    "group": "integrated",
-    "label": "firmware/bench/joystick_servo_2/main.c"
-  },
-  {
     "path": "source/integrated-firmware/firmware/bench/lcd_pic2/LcdSoftSPI.c",
     "name": "LcdSoftSPI.c",
     "group": "integrated",
@@ -804,10 +666,34 @@
     "label": "firmware/bench/lcd_pic2/LcdSoftSPI.h"
   },
   {
-    "path": "source/integrated-firmware/firmware/bench/lcd_pic2/main.c",
-    "name": "main.c",
+    "path": "source/integrated-firmware/firmware/bench/lcd_pic2/board.h",
+    "name": "board.h",
     "group": "integrated",
-    "label": "firmware/bench/lcd_pic2/main.c"
+    "label": "firmware/bench/lcd_pic2/board.h"
+  },
+  {
+    "path": "source/integrated-firmware/firmware/bench/lcd_pic2/heat_audio.h",
+    "name": "heat_audio.h",
+    "group": "integrated",
+    "label": "firmware/bench/lcd_pic2/heat_audio.h"
+  },
+  {
+    "path": "source/integrated-firmware/firmware/bench/lcd_pic2/sizzle.h",
+    "name": "sizzle.h",
+    "group": "integrated",
+    "label": "firmware/bench/lcd_pic2/sizzle.h"
+  },
+  {
+    "path": "source/integrated-firmware/firmware/bench/lcd_pic2/st7789.c",
+    "name": "st7789.c",
+    "group": "integrated",
+    "label": "firmware/bench/lcd_pic2/st7789.c"
+  },
+  {
+    "path": "source/integrated-firmware/firmware/bench/lcd_pic2/st7789.h",
+    "name": "st7789.h",
+    "group": "integrated",
+    "label": "firmware/bench/lcd_pic2/st7789.h"
   },
   {
     "path": "source/integrated-firmware/firmware/bench/score_timer/BenchConfig.h",
@@ -822,28 +708,10 @@
     "label": "firmware/bench/score_timer/ClockConfig.c"
   },
   {
-    "path": "source/integrated-firmware/firmware/bench/score_timer/main.c",
-    "name": "main.c",
-    "group": "integrated",
-    "label": "firmware/bench/score_timer/main.c"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/config/BoardConfig.h",
-    "name": "BoardConfig.h",
-    "group": "integrated",
-    "label": "firmware/config/BoardConfig.h"
-  },
-  {
     "path": "source/integrated-firmware/firmware/config/ES_Configure.h",
     "name": "ES_Configure.h",
     "group": "integrated",
     "label": "firmware/config/ES_Configure.h"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/config/GameConfig.c",
-    "name": "GameConfig.c",
-    "group": "integrated",
-    "label": "firmware/config/GameConfig.c"
   },
   {
     "path": "source/integrated-firmware/firmware/config/GameConfig.h",
@@ -852,46 +720,16 @@
     "label": "firmware/config/GameConfig.h"
   },
   {
-    "path": "source/integrated-firmware/firmware/drivers/include/Dispenser.h",
-    "name": "Dispenser.h",
-    "group": "integrated",
-    "label": "firmware/drivers/include/Dispenser.h"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/drivers/include/DriverStatus.h",
-    "name": "DriverStatus.h",
-    "group": "integrated",
-    "label": "firmware/drivers/include/DriverStatus.h"
-  },
-  {
     "path": "source/integrated-firmware/firmware/drivers/include/EInkDisplay.h",
     "name": "EInkDisplay.h",
     "group": "integrated",
     "label": "firmware/drivers/include/EInkDisplay.h"
   },
   {
-    "path": "source/integrated-firmware/firmware/drivers/include/InputButtons.h",
-    "name": "InputButtons.h",
-    "group": "integrated",
-    "label": "firmware/drivers/include/InputButtons.h"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/drivers/include/Joystick.h",
-    "name": "Joystick.h",
-    "group": "integrated",
-    "label": "firmware/drivers/include/Joystick.h"
-  },
-  {
     "path": "source/integrated-firmware/firmware/drivers/include/JoystickADC.h",
     "name": "JoystickADC.h",
     "group": "integrated",
     "label": "firmware/drivers/include/JoystickADC.h"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/drivers/include/LedPanels.h",
-    "name": "LedPanels.h",
-    "group": "integrated",
-    "label": "firmware/drivers/include/LedPanels.h"
   },
   {
     "path": "source/integrated-firmware/firmware/drivers/include/ScoreTimerDisplay.h",
@@ -906,18 +744,6 @@
     "label": "firmware/drivers/include/Servo50Hz.h"
   },
   {
-    "path": "source/integrated-firmware/firmware/drivers/include/Servos.h",
-    "name": "Servos.h",
-    "group": "integrated",
-    "label": "firmware/drivers/include/Servos.h"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/drivers/include/Sound.h",
-    "name": "Sound.h",
-    "group": "integrated",
-    "label": "firmware/drivers/include/Sound.h"
-  },
-  {
     "path": "source/integrated-firmware/firmware/drivers/include/SpoonServo.h",
     "name": "SpoonServo.h",
     "group": "integrated",
@@ -928,24 +754,6 @@
     "name": "StatusDisplaySPI.h",
     "group": "integrated",
     "label": "firmware/drivers/include/StatusDisplaySPI.h"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/drivers/include/Ultrasonic.h",
-    "name": "Ultrasonic.h",
-    "group": "integrated",
-    "label": "firmware/drivers/include/Ultrasonic.h"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/drivers/reused/DM_Display.c",
-    "name": "DM_Display.c",
-    "group": "integrated",
-    "label": "firmware/drivers/reused/DM_Display.c"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/drivers/reused/DM_Display.h",
-    "name": "DM_Display.h",
-    "group": "integrated",
-    "label": "firmware/drivers/reused/DM_Display.h"
   },
   {
     "path": "source/integrated-firmware/firmware/drivers/reused/FontStuff.c",
@@ -960,52 +768,16 @@
     "label": "firmware/drivers/reused/FontStuff.h"
   },
   {
-    "path": "source/integrated-firmware/firmware/drivers/reused/PIC32_SPI_HAL.c",
-    "name": "PIC32_SPI_HAL.c",
-    "group": "integrated",
-    "label": "firmware/drivers/reused/PIC32_SPI_HAL.c"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/drivers/reused/PIC32_SPI_HAL.h",
-    "name": "PIC32_SPI_HAL.h",
-    "group": "integrated",
-    "label": "firmware/drivers/reused/PIC32_SPI_HAL.h"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/drivers/src/Dispenser.c",
-    "name": "Dispenser.c",
-    "group": "integrated",
-    "label": "firmware/drivers/src/Dispenser.c"
-  },
-  {
     "path": "source/integrated-firmware/firmware/drivers/src/EInkDisplay.c",
     "name": "EInkDisplay.c",
     "group": "integrated",
     "label": "firmware/drivers/src/EInkDisplay.c"
   },
   {
-    "path": "source/integrated-firmware/firmware/drivers/src/InputButtons.c",
-    "name": "InputButtons.c",
-    "group": "integrated",
-    "label": "firmware/drivers/src/InputButtons.c"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/drivers/src/Joystick.c",
-    "name": "Joystick.c",
-    "group": "integrated",
-    "label": "firmware/drivers/src/Joystick.c"
-  },
-  {
     "path": "source/integrated-firmware/firmware/drivers/src/JoystickADC.c",
     "name": "JoystickADC.c",
     "group": "integrated",
     "label": "firmware/drivers/src/JoystickADC.c"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/drivers/src/LedPanels.c",
-    "name": "LedPanels.c",
-    "group": "integrated",
-    "label": "firmware/drivers/src/LedPanels.c"
   },
   {
     "path": "source/integrated-firmware/firmware/drivers/src/ScoreTimerDisplay.c",
@@ -1020,34 +792,10 @@
     "label": "firmware/drivers/src/Servo50Hz.c"
   },
   {
-    "path": "source/integrated-firmware/firmware/drivers/src/Servos.c",
-    "name": "Servos.c",
-    "group": "integrated",
-    "label": "firmware/drivers/src/Servos.c"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/drivers/src/Sound.c",
-    "name": "Sound.c",
-    "group": "integrated",
-    "label": "firmware/drivers/src/Sound.c"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/drivers/src/SpoonServo.c",
-    "name": "SpoonServo.c",
-    "group": "integrated",
-    "label": "firmware/drivers/src/SpoonServo.c"
-  },
-  {
     "path": "source/integrated-firmware/firmware/drivers/src/StatusDisplaySPI.c",
     "name": "StatusDisplaySPI.c",
     "group": "integrated",
     "label": "firmware/drivers/src/StatusDisplaySPI.c"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/drivers/src/Ultrasonic.c",
-    "name": "Ultrasonic.c",
-    "group": "integrated",
-    "label": "firmware/drivers/src/Ultrasonic.c"
   },
   {
     "path": "source/integrated-firmware/firmware/link/PeerLink.c",
@@ -1084,60 +832,6 @@
     "name": "EInkAsync.h",
     "group": "integrated",
     "label": "firmware/pic1/EInkAsync.h"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/pic1/GameIO.c",
-    "name": "GameIO.c",
-    "group": "integrated",
-    "label": "firmware/pic1/GameIO.c"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/pic1/GameIO.h",
-    "name": "GameIO.h",
-    "group": "integrated",
-    "label": "firmware/pic1/GameIO.h"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/pic1/PanCanvas.c",
-    "name": "PanCanvas.c",
-    "group": "integrated",
-    "label": "firmware/pic1/PanCanvas.c"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/pic1/PanCanvas.h",
-    "name": "PanCanvas.h",
-    "group": "integrated",
-    "label": "firmware/pic1/PanCanvas.h"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/pic1/Pic1Board.c",
-    "name": "Pic1Board.c",
-    "group": "integrated",
-    "label": "firmware/pic1/Pic1Board.c"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/pic1/Pic1Board.h",
-    "name": "Pic1Board.h",
-    "group": "integrated",
-    "label": "firmware/pic1/Pic1Board.h"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/pic1/Pic1Config.h",
-    "name": "Pic1Config.h",
-    "group": "integrated",
-    "label": "firmware/pic1/Pic1Config.h"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/pic2/Audio.c",
-    "name": "Audio.c",
-    "group": "integrated",
-    "label": "firmware/pic2/Audio.c"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/pic2/Audio.h",
-    "name": "Audio.h",
-    "group": "integrated",
-    "label": "firmware/pic2/Audio.h"
   },
   {
     "path": "source/integrated-firmware/firmware/pic2/HeatAudio.c",
@@ -1200,12 +894,6 @@
     "label": "firmware/pic2/Range.h"
   },
   {
-    "path": "source/integrated-firmware/firmware/pic2/main.c",
-    "name": "main.c",
-    "group": "integrated",
-    "label": "firmware/pic2/main.c"
-  },
-  {
     "path": "source/integrated-firmware/firmware/services/include/CookSM.h",
     "name": "CookSM.h",
     "group": "integrated",
@@ -1218,34 +906,16 @@
     "label": "firmware/services/include/GameSM.h"
   },
   {
-    "path": "source/integrated-firmware/firmware/services/include/HeatSM.h",
-    "name": "HeatSM.h",
-    "group": "integrated",
-    "label": "firmware/services/include/HeatSM.h"
-  },
-  {
     "path": "source/integrated-firmware/firmware/services/include/IngredientSM.h",
     "name": "IngredientSM.h",
     "group": "integrated",
     "label": "firmware/services/include/IngredientSM.h"
   },
   {
-    "path": "source/integrated-firmware/firmware/services/include/PanDisplaySM.h",
-    "name": "PanDisplaySM.h",
-    "group": "integrated",
-    "label": "firmware/services/include/PanDisplaySM.h"
-  },
-  {
     "path": "source/integrated-firmware/firmware/services/include/ScoreSM.h",
     "name": "ScoreSM.h",
     "group": "integrated",
     "label": "firmware/services/include/ScoreSM.h"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/services/include/StirSM.h",
-    "name": "StirSM.h",
-    "group": "integrated",
-    "label": "firmware/services/include/StirSM.h"
   },
   {
     "path": "source/integrated-firmware/firmware/services/src/CookSM.c",
@@ -1260,34 +930,16 @@
     "label": "firmware/services/src/GameSM.c"
   },
   {
-    "path": "source/integrated-firmware/firmware/services/src/HeatSM.c",
-    "name": "HeatSM.c",
-    "group": "integrated",
-    "label": "firmware/services/src/HeatSM.c"
-  },
-  {
     "path": "source/integrated-firmware/firmware/services/src/IngredientSM.c",
     "name": "IngredientSM.c",
     "group": "integrated",
     "label": "firmware/services/src/IngredientSM.c"
   },
   {
-    "path": "source/integrated-firmware/firmware/services/src/PanDisplaySM.c",
-    "name": "PanDisplaySM.c",
-    "group": "integrated",
-    "label": "firmware/services/src/PanDisplaySM.c"
-  },
-  {
     "path": "source/integrated-firmware/firmware/services/src/ScoreSM.c",
     "name": "ScoreSM.c",
     "group": "integrated",
     "label": "firmware/services/src/ScoreSM.c"
-  },
-  {
-    "path": "source/integrated-firmware/firmware/services/src/StirSM.c",
-    "name": "StirSM.c",
-    "group": "integrated",
-    "label": "firmware/services/src/StirSM.c"
   },
   {
     "path": "source/integrated-firmware/firmware/vendor/es_framework/FrameworkHeaders/Bin_Const.h",

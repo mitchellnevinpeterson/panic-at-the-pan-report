@@ -5,7 +5,7 @@
  * cue is mixed in here so sizzle.h stays untouched.
  */
 #include "HeatAudio.h"
-#include "sizzle.h" /* PIC32-LCD/src; brings HeatZone from heat_audio.h. */
+#include "sizzle.h" /* bench/lcd_pic2 (from PIC32-LCD); brings HeatZone from heat_audio.h. */
 #include <xc.h>
 #include <sys/attribs.h>
 

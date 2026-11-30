@@ -3,20 +3,26 @@ const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const menu = $('.menu-toggle');
-menu.addEventListener('click', () => { const open = menu.getAttribute('aria-expanded') !== 'true'; menu.setAttribute('aria-expanded', String(open)); $('#nav').classList.toggle('open', open); });
-$$('#nav a').forEach(a => a.addEventListener('click', () => { menu.setAttribute('aria-expanded', 'false'); $('#nav').classList.remove('open'); }));
+if (menu && $('#nav')) {
+ menu.addEventListener('click', () => { const open = menu.getAttribute('aria-expanded') !== 'true'; menu.setAttribute('aria-expanded', String(open)); $('#nav').classList.toggle('open', open); });
+ $$('#nav a').forEach(a => a.addEventListener('click', () => { menu.setAttribute('aria-expanded', 'false'); $('#nav').classList.remove('open'); }));
+}
 let scrollQueued = false;
-function updateScroll() { const max = document.documentElement.scrollHeight - innerHeight; $('.scroll-progress').style.width = `${max > 0 ? scrollY / max * 100 : 0}%`; scrollQueued = false; }
-addEventListener('scroll', () => { if (!scrollQueued) { requestAnimationFrame(updateScroll); scrollQueued = true; } }, { passive: true });
-addEventListener('resize', updateScroll); updateScroll();
-if ('IntersectionObserver' in window) {
+const progress = $('.scroll-progress');
+function updateScroll() { if (!progress) return; const max = document.documentElement.scrollHeight - innerHeight; progress.style.width = `${max > 0 ? scrollY / max * 100 : 0}%`; scrollQueued = false; }
+if (progress) {
+ addEventListener('scroll', () => { if (!scrollQueued) { requestAnimationFrame(updateScroll); scrollQueued = true; } }, { passive: true });
+ addEventListener('resize', updateScroll); updateScroll();
+}
+if ('IntersectionObserver' in window && $$('#nav a').some(a => a.getAttribute('href')?.startsWith('#'))) {
  const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { $$('#nav a').forEach(a => a.classList.toggle('active', a.hash === '#' + e.target.id)); } }), { rootMargin: '-15% 0px -65% 0px' });
  $$('main>section[id]').forEach(section => observer.observe(section));
 }
 
-// An interactive browser explainer. Recipes follow wire_management; stirring,
+// An interactive browser explainer. Recipes follow our final cleanup firmware; stirring,
 // intro delays and inactivity are intentionally outside this simplified model.
 const distance = $('#distance');
+if (distance && $('#game-matrix')) {
 let zone = 'right';
 let audio = null;
 const foodTypes = {
@@ -213,8 +219,10 @@ soundButton.addEventListener('click', async () => {
  finally { audioBusy = false; }
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden && audio) stopAudio(); });
+}
 
 function setupTabs(container, callback) {
+ if (!container) return;
  const tabs = $$('[role=tab]', container);
  tabs.forEach((tab, index) => {
   tab.addEventListener('click', () => { tabs.forEach(t => { const selected = t === tab; t.setAttribute('aria-selected', String(selected)); t.tabIndex = selected ? 0 : -1; }); callback(tab); });
@@ -223,21 +231,24 @@ function setupTabs(container, callback) {
 }
 setupTabs($('.brain-tabs'), tab => { for (const panel of $$('.brain-panel')) panel.hidden = panel.id !== tab.getAttribute('aria-controls'); });
 const services = {
- game: ['Run the round.', 'GameSM owns Welcome, dish introduction, 60-second cooking, Finish eligibility at 30 seconds, and the result/reset sequence. Inactivity returns to Welcome after 20 seconds without reward.', ['Welcome', 'Dish intro', 'Cooking', 'Result']],
- ingredient: ['Add it once.', 'IngredientSM accepts Protein, Carb, Vegetables, Spice and Oil once per round. ON adds an ingredient; OFF is activity only. A switch already ON at cooking start must first go OFF. PIC2 sends reliable edges; PIC1 owns acceptance.', ['Ready', 'Accepted mask', 'Round reset']],
- heat: ['Keep it cooking.', 'CookSM uses the newest ingredient target with a ±4 cm band. Heat earns up to +1 point/s. Three continuous seconds TOO MUCH burns it for −10 once and stops heat points. Targets are 14/24/32/28/10 cm.', ['Waiting', 'Not enough', 'Just right', 'Too much / burnt']],
- stir: ['Turn input into motion.', 'PIC1 reads joystick X/Y and sends 50 Hz pulses to the spoon servo. Checked-off scores stirring time; the latest branch detects full eight-sector joystick circles and awards +1 up to each ideal count, then −1. The reward uses a separate MG995 servo.', ['Learn center', 'Follow joystick', 'Return home']],
- score: ['One owner for the score.', 'ScoreSM alone accumulates signed millipoints, clamps the score at zero, and finalizes after cooking updates. Correct/wrong ingredients give +10/−10; heat, burn, stirring and flips also contribute. Finish/time-limit endings dispense only at score ≥50.', ['Idle', 'Active', 'Finalized']],
- pan: ['Put the food in the pan.', 'ButtonEInk accumulates accepted ingredient icons, batches additions after a 500 ms pause, and services a non-blocking black/white refresh. Clear frames finish before new-round icons. Matrices separately show the dish, live time/score and end message.', ['White', 'Batch icons', 'Refresh', 'Clear']]
+ gamesm: ['PIC1 ES SERVICE · PRIORITY 3', 'Run the round.', 'GameSM owns Welcome, the dish introduction (7.8–10 s), 60-second cooking, Finish eligibility at 30 seconds, the two-phase GameOver end sequence, and 20-second inactivity return to Welcome without reward. Every lifecycle boundary increments a generation stamp so stale events are ignored.', ['Welcome', 'DishIntro', 'CookingEarly', 'CookingFinishable', 'GameOver', 'TimedOut', 'Fault']],
+ ingredientsm: ['PIC1 ES SERVICE · PRIORITY 2', 'Add each ingredient once.', 'IngredientSM accepts Protein, Carb, Vegetables, Spice, and Oil once per round after GAME_START. Only ON edges (0–4) count; OFF edges signal activity only. Accepted additions post INGREDIENT_ADDED to ScoreSM and CookSM and queue the icon on ButtonEInk.', ['Locked', 'Ready', 'Fault']],
+ cooksm: ['PIC1 ES SERVICE · PRIORITY 1', 'Heat, burn, stir, and flip scoring.', 'CookSM runs a 100 ms COOK_TICK using real elapsed time (capped at 500 ms). Heat within ±4 cm of the newest ingredient target (14/24/32/28/10 cm) earns up to +1 pt/s; 3 s continuous TOO MUCH burns for −10 pts. Circles score +1/−1 against 3/5/0/6/0 targets and KW1-103 flips score +2/−2 against 2/4/1/3/0 targets.', ['Off', 'PanEmpty', 'Cooking', 'Burnt', 'Fault']],
+ scoresm: ['PIC1 ES SERVICE · PRIORITY 0', 'One owner for the score.', 'ScoreSM alone updates millipoints and clamps totals at zero. GAME_START latches the round recipe mask (0x1B, 0x1D, or 0x1A); matching ingredients earn +10 and wrong ones cost 10. GAME_END is intentionally ignored so CookSM’s final heat and circles drain before GAME_RESET.', ['Idle', 'Active', 'Fault']],
+ stirrer: ['PIC1 POLLED MODULE · 10 MS ADC', 'Turn joystick motion into spoon & circles.', 'Stirrer samples AN4/AN5 every 10 ms, learns rest center automatically, filters X through median-of-3, low-pass, and slew-limited Follower stages to drive the S51 spoon on OC4 (J41 separate 5 V), and counts ±8-sector (45°) stir circles plus sustained activity pushes.', ['Rest learning', '8-sector circles', 'S51 OC4 sweep', 'Home at idle']],
+ treat: ['PIC1 POLLED MODULE · MG995 OC2', 'Dispense Gushers cleanly.', 'Treat commands the MG995 gate servo closed (1000 µs) at boot and at every DishIntro. When GameOver reaches the big score with ScoreSM ≥ 50, it opens to 2000 µs, auto-closes 20 s later, and disables OC2 pulses 2.5 s after closing so the gearbox holds without hunting or display flicker.', ['Closed', 'Open (score ≥ 50)', '20 s auto-close', '2.5 s PWM stop']],
+ buttoneink: ['PIC1 POLLED MODULE · SPI1 IL0373', 'Put ingredients in the pan.', 'ButtonEInk batches accepted ingredient icons over a 500 ms debounce window and schedules incremental 64-byte/row BenchCanvas writes onto the 296×128 E-ink pan display. Clear frames triggered at GameOver big score or reset always finish before a new round draws.', ['White / idle', '500 ms batch', 'Async refresh', 'Clear before new']],
+ pic2: ['PIC2 SUPERLOOP + 2 ISRS', 'Sense inputs, range, LCD, and audio.', 'PIC2 runs a bare-metal superloop polling HC-SR04 echo timing, MCP23S17 switches/lamps (including KW1-103 GPA6 flips), PeerLink frames, and guarded ≤1024 B Soft-SPI ST7789 LCD steps. PeerUart_RxInterrupt (IPL4) buffers UART2 RX bytes and Timer3 HeatAudio_Sample (IPL2, 12.5 kHz) mixes music, sizzle, and burn cues onto OC1.', ['Superloop', 'IPL4 UART2 RX ISR', 'IPL2 12.5 kHz Audio ISR', 'Guarded LCD Step']]
 };
 setupTabs($('.service-menu'), tab => {
- const [title, text, states] = services[tab.dataset.service]; const panel = $('#service-panel'); panel.setAttribute('aria-labelledby', tab.id); panel.replaceChildren();
- const label = document.createElement('p'); label.className = 'micro-label'; label.textContent = 'INTEGRATED SOURCE + REVISION NOTES';
+ const [tag, title, text, states] = services[tab.dataset.service]; const panel = $('#service-panel'); panel.setAttribute('aria-labelledby', tab.id); panel.replaceChildren();
+ const label = document.createElement('p'); label.className = 'micro-label'; label.textContent = tag;
  const h3 = document.createElement('h3'); h3.textContent = title; const p = document.createElement('p'); p.textContent = text; const flow = document.createElement('div'); flow.className = 'state-flow';
  states.forEach((state, i) => { if (i) { const dot = document.createElement('i'); dot.textContent = '·'; dot.setAttribute('aria-hidden', 'true'); flow.append(dot); } const chip = document.createElement('span'); chip.textContent = state; flow.append(chip); }); panel.append(label, h3, p, flow);
 });
 
 // Source viewer uses textContent so C comments are always displayed as text.
+if ($('#source-group') && $('#source-search') && $('#source-files')) {
 let sourceFiles = []; let activeSource = ''; let sourceController;
 async function openSource(file) {
  if (sourceController) sourceController.abort(); sourceController = new AbortController();
@@ -256,8 +267,11 @@ async function initSource() {
  catch { $('#source-files').textContent = 'Use a web server or GitHub Pages for source browsing. The full PDF appendix is always linked above.'; }
 }
 $('#source-group').addEventListener('change', filterSources); $('#source-search').addEventListener('input', filterSources); initSource();
+}
 $$('[data-bom-filter]').forEach(button => button.addEventListener('click', () => { $$('[data-bom-filter]').forEach(b => b.setAttribute('aria-pressed', String(b === button))); const category = button.dataset.bomFilter; $$('#bom-register tr').forEach(row => { row.hidden = category !== 'all' && !row.dataset.categories.split(' ').includes(category); }); }));
 const lightbox = $('#lightbox');
-$$('[data-lightbox]').forEach(button => button.addEventListener('click', () => { $('img', lightbox).src = button.dataset.lightbox; $('img', lightbox).alt = button.dataset.caption; $('p', lightbox).textContent = button.dataset.caption; lightbox.showModal(); }));
-$('.lightbox-close').addEventListener('click', () => lightbox.close());
-lightbox.addEventListener('click', event => { if (event.target === lightbox) { const r = lightbox.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) lightbox.close(); } });
+if (lightbox) {
+ $$('[data-lightbox]').forEach(button => button.addEventListener('click', () => { $('img', lightbox).src = button.dataset.lightbox; $('img', lightbox).alt = button.dataset.caption; $('p', lightbox).textContent = button.dataset.caption; lightbox.showModal(); }));
+ $('.lightbox-close').addEventListener('click', () => lightbox.close());
+ lightbox.addEventListener('click', event => { if (event.target === lightbox) { const r = lightbox.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) lightbox.close(); } });
+}

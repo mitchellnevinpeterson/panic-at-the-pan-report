@@ -3,7 +3,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-/* Final-game LCD heat screen (ST7789 via LcdSoftSPI + PIC32-LCD st7789.c).
+/* Final-game LCD heat screen (ST7789 via LcdSoftSPI + teammate st7789.c in bench/lcd_pic2).
  * Layout follows the confirmed PAN HEAT screen. Drawing is incremental so
  * PIC2 keeps servicing UART2, MCP and the ranger: HeatView_Step() issues at
  * most one bounded st7789 primitive (<= HEATVIEW_STEP_MAX_BYTES on the wire).

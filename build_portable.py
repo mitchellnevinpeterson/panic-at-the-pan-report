@@ -17,13 +17,16 @@ def inline_image(match):
  if not p.is_file(): raise FileNotFoundError(path)
  mime=mimetypes.guess_type(path)[0] or 'application/octet-stream'
  return f'{key}="data:{mime};base64,{base64.b64encode(p.read_bytes()).decode()}"'
-for name in ['index.html','function.html','wisdom.html']:
+for name in ['index.html','system.html','mechanical.html','fsm.html','bom.html','wisdom.html','function.html']:
  html=(ROOT/'templates'/name).read_text()
+ has_app='<script src="app.js" defer></script>' in html
  html=re.sub(r'<link rel="stylesheet" href="style.css">','<style>'+css+'</style>',html)
  html=html.replace('<script src="app.js" defer></script>','')
  html=re.sub(r'(src|poster|data-lightbox)="(assets/[^\"]+\.(?:jpg|jpeg|png|webp|svg))"',inline_image,html)
  html=html.replace('href="assets/favicon.svg"','href="data:image/svg+xml;base64,'+base64.b64encode((ROOT/'assets/favicon.svg').read_bytes()).decode()+'"')
- if name=='index.html':
-  html=html.replace('</body>', '<script type="application/json" id="bundled-sources">'+source_json+'</script><script>'+js+'</script></body>')
+ if name=='fsm.html':
+  html=html.replace('</body>', '<script type="application/json" id="bundled-sources">'+source_json+'</script></body>')
+ if has_app:
+  html=html.replace('</body>', '<script>'+js+'</script></body>')
  (ROOT/name).write_text(html)
  print(name,round((ROOT/name).stat().st_size/1024),'KiB')

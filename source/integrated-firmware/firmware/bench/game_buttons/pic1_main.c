@@ -119,7 +119,7 @@ int main(void) {
     printf("\r\nGameButtonsPIC1: physical Start/Finish; a=activity, 1-5=ingredients, s=status\r\n"
         "Wait for Link READY / Start lamp ON, release buttons, then press Start. b/f disabled.\r\n"
         "Dish scroll -> 60s game; Finish lamp after 30s of cooking. Idle timeout 20s -> Welcome.\r\n"
-        "End: message, big score 3 s (treat if >= 30), Welcome. Treat keys: o c + -\r\n"
+        "End: message, big score 3 s (treat if >= 50), Welcome. Treat keys: o c + -\r\n"
         "Link loss returns to Welcome; unrecoverable faults print the reason and reset.\r\n");
     ButtonBenchBootStage=3;
     boot_text("[BOOT] Initializing game IO\r\n");

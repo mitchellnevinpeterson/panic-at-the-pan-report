@@ -42,33 +42,7 @@
 #define SERV_2_QUEUE_SIZE 32
 #define EVENT_CHECK_LIST CheckGameBenchIO
 #else
-#define NUM_SERVICES 6
-#define EVENT_CHECK_LIST CheckGameInputs
-
-#define SERV_0_HEADER "PanDisplaySM.h"
-#define SERV_0_INIT InitPanDisplaySM
-#define SERV_0_RUN RunPanDisplaySM
-#define SERV_0_QUEUE_SIZE 16
-#define SERV_1_HEADER "ScoreSM.h"
-#define SERV_1_INIT InitScoreSM
-#define SERV_1_RUN RunScoreSM
-#define SERV_1_QUEUE_SIZE 16
-#define SERV_2_HEADER "StirSM.h"
-#define SERV_2_INIT InitStirSM
-#define SERV_2_RUN RunStirSM
-#define SERV_2_QUEUE_SIZE 16
-#define SERV_3_HEADER "HeatSM.h"
-#define SERV_3_INIT InitHeatSM
-#define SERV_3_RUN RunHeatSM
-#define SERV_3_QUEUE_SIZE 16
-#define SERV_4_HEADER "IngredientSM.h"
-#define SERV_4_INIT InitIngredientSM
-#define SERV_4_RUN RunIngredientSM
-#define SERV_4_QUEUE_SIZE 16
-#define SERV_5_HEADER "GameSM.h"
-#define SERV_5_INIT InitGameSM
-#define SERV_5_RUN RunGameSM
-#define SERV_5_QUEUE_SIZE 16
+#error "Build with -DGAME_SM_BENCH (and -DGAME_BUTTONS_BENCH for the game)"
 #endif
 
 typedef enum {
@@ -102,13 +76,8 @@ typedef enum {
 #define IDLE_TIMER 1
 #define RESULT_TIMER 2
 #define TIMEOUT_DISPLAY_TIMER 3
-#define HEAT_SAMPLE_TIMER 4
-#define BURN_TIMER 5
-#define STIR_TICK_TIMER 6
-#define ICON_TIMER 7
-#define ANIM_TIMER 8
 #define WELCOME_SCROLL_TIMER 9 /* Shared by Welcome and the one-pass Dish intro. */
-#define COOK_TICK_TIMER 4      /* Final game only (slot unused by the plain bench). */
+#define COOK_TICK_TIMER 4      /* CookSM, final game only. Timers 5-8 are free. */
 
 #define TIMER_UNUSED ((pPostFunc)0)
 #define TIMER0_RESP_FUNC PostGameSM
@@ -127,12 +96,6 @@ typedef enum {
 #define TIMER6_RESP_FUNC TIMER_UNUSED
 #define TIMER7_RESP_FUNC TIMER_UNUSED
 #define TIMER8_RESP_FUNC TIMER_UNUSED
-#else
-#define TIMER4_RESP_FUNC PostHeatSM
-#define TIMER5_RESP_FUNC PostHeatSM
-#define TIMER6_RESP_FUNC PostStirSM
-#define TIMER7_RESP_FUNC PostPanDisplaySM
-#define TIMER8_RESP_FUNC PostPanDisplaySM
 #endif
 #define TIMER9_RESP_FUNC PostGameSM
 #define TIMER10_RESP_FUNC TIMER_UNUSED

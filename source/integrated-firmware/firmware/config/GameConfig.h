@@ -29,7 +29,7 @@
 #define END_SCORE_MS 3000u
 /* Every scrolled text uses the same 8-pixel character advance and step. */
 #define DISH_INTRO_MS ((32u + (sizeof DISH_TEXT - 1u) * 8u) * WELCOME_SCROLL_MS)
-#define GAME_INPUT_MAX_AGE_MS 1000u /* Local event backlog limit; UART2 pending. */
+#define GAME_INPUT_MAX_AGE_MS 1000u /* Local event backlog limit. */
 #define IDLE_TIMEOUT_MS 20000u
 /* Joystick moves renew the idle timer. A "move" is a push (>= 150 counts from
  * rest for 100 ms straight) or a completed stir circle (Stirrer.c), so a resting
@@ -40,11 +40,6 @@
 #endif
 #define RESULT_DISPLAY_MS 10000u
 #define TIMEOUT_DISPLAY_MS 5000u
-#define HEAT_SAMPLE_MS 100u
-#define BURN_TIME_MS 3000u
-#define STIR_TICK_MS 50u
-#define ICON_DISPLAY_MS 1500u
-#define BURN_FACTOR 1.5f
 
 /* No guessed tuning values. Zero-filled storage is invalid until configured.
  * Consumers must require configured == true before using these values.

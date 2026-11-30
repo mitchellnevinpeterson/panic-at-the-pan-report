@@ -1,5 +1,5 @@
-/* Game lifecycle service. Bind an explicit foreground I/O adapter before
- * ES_Initialize(); the full-game hardware adapter is not implemented yet.
+/* Game lifecycle service. Bind the foreground I/O adapter (BenchIO) before
+ * ES_Initialize().
  */
 #ifndef PANIC_GAMESM_H
 #define PANIC_GAMESM_H
