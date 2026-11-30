@@ -1,0 +1,311 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 850" width="1100" height="850" role="img" aria-labelledby="title desc">
+  <title id="title">Panic at the Pan — Dimensioned Orthographic Layout and Overall Envelope</title>
+  <desc id="desc">Third-angle orthographic projection showing top plan view (510 x 365 mm), front elevation (510 x 140 mm), right side elevation (365 x 140 mm), relative component scale, and scale bar in millimeters.</desc>
+  <defs>
+    <style>
+      .sheet { fill: #fbfaf6; }
+      .frame { fill: none; stroke: #1d2620; stroke-width: 1.8; }
+      .thin-frame { fill: none; stroke: #1d2620; stroke-width: 0.9; }
+      .outline { fill: #eef0ea; stroke: #1b241f; stroke-width: 1.7; }
+      .part { fill: #ffffff; stroke: #1b241f; stroke-width: 1.25; }
+      .part-dark { fill: #dce2da; stroke: #1b241f; stroke-width: 1.2; }
+      .part-accent { fill: #ffe9df; stroke: #c94b1e; stroke-width: 1.2; }
+      .hidden { fill: none; stroke: #4b5a50; stroke-width: 1.0; stroke-dasharray: 4 3; }
+      .spec-limit { fill: none; stroke: #c94b1e; stroke-width: 1.3; stroke-dasharray: 6 4; }
+      .centerline { fill: none; stroke: #4d6a85; stroke-width: 0.85; stroke-dasharray: 10 3 2 3; }
+      .proj { fill: none; stroke: #b7c0b8; stroke-width: 0.7; stroke-dasharray: 3 4; }
+      .dim { fill: none; stroke: #1e4268; stroke-width: 1.05; }
+      .ext { fill: none; stroke: #1e4268; stroke-width: 0.75; }
+      .leader { fill: none; stroke: #334339; stroke-width: 0.9; }
+      .sweep { fill: #ff6b351a; stroke: #c94b1e; stroke-width: 1.1; stroke-dasharray: 4 3; }
+      .hover-zone { fill: #83cafa1c; stroke: #1e6c9c; stroke-width: 1.1; stroke-dasharray: 5 3; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #172019; }
+      .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; fill: #172019; }
+      .dim-txt { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 11.5px; font-weight: 700; fill: #1e4268; }
+      .spec-txt { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 10px; font-weight: 700; fill: #b83d14; }
+      .view-hdr { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.8px; fill: #172019; }
+      .callout { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 9.8px; fill: #253028; }
+      .callout-b { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 9.8px; font-weight: 700; fill: #172019; }
+      .note-hdr { font-family: "SFMono-Regular", Consolas, monospace; font-size: 10.5px; font-weight: 700; fill: #1e4268; letter-spacing: 0.6px; }
+      .note-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10px; fill: #2b362e; }
+    </style>
+    <marker id="arrow-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 9 2 L 1 5 L 9 8 z" fill="#1e4268"/>
+    </marker>
+    <marker id="arrow-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#1e4268"/>
+    </marker>
+    <marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5">
+      <circle cx="4" cy="4" r="3" fill="#334339"/>
+    </marker>
+  </defs>
+
+  <!-- Sheet & Border -->
+  <rect class="sheet" x="0" y="0" width="1100" height="850"/>
+  <rect class="frame" x="20" y="20" width="1060" height="810"/>
+
+  <!-- Uniform Drawing Scale: 0.90 px = 1.0 mm across all 3 orthographic views -->
+  <!-- Top Plan origin: (95, 92), W=510*0.9=459 (x: 95..554), D=365*0.9=328.5 (y: 92..420.5) -->
+  <!-- Front Elev: x: 95..554, base y=696, H=140*0.9=126 (y: 570..696) -->
+  <!-- Right Side Elev: x: 642..970.5 (W=365*0.9=328.5), base y=696, H=126 (y: 570..696) -->
+
+  <!-- Projection guide lines -->
+  <line class="proj" x1="95" y1="420.5" x2="95" y2="570"/>
+  <line class="proj" x1="554" y1="420.5" x2="554" y2="570"/>
+  <line class="proj" x1="554" y1="570" x2="642" y2="570"/>
+  <line class="proj" x1="554" y1="696" x2="642" y2="696"/>
+
+  <!-- ==================== 1. TOP PLAN VIEW ==================== -->
+  <text class="view-hdr" x="95" y="46">TOP PLAN VIEW (510 × 365 mm)</text>
+
+  <!-- 510 mm overall width dimension (top) -->
+  <line class="ext" x1="95" y1="88" x2="95" y2="56"/>
+  <line class="ext" x1="554" y1="88" x2="554" y2="56"/>
+  <line class="dim" x1="97" y1="64" x2="552" y2="64" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <rect x="297" y="55" width="56" height="16" fill="#fbfaf6"/>
+  <text class="dim-txt" x="325" y="67.5" text-anchor="middle">510 mm</text>
+
+  <!-- 365 mm overall depth dimension (left) -->
+  <line class="ext" x1="91" y1="92" x2="52" y2="92"/>
+  <line class="ext" x1="91" y1="420.5" x2="52" y2="420.5"/>
+  <line class="dim" x1="60" y1="94" x2="60" y2="418.5" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <rect x="38" y="246" width="44" height="18" fill="#fbfaf6"/>
+  <text class="dim-txt" x="60" y="259" text-anchor="middle" transform="rotate(-90 60 255)">365 mm</text>
+
+  <!-- Cabinet outer body (510 x 365 mm, R20 corner) -->
+  <rect class="outline" x="95" y="92" width="459" height="328.5" rx="18" ry="18"/>
+  <!-- 3.175 mm (1/8") laser-cut wall inset -->
+  <rect class="thin-frame" x="103" y="100" width="443" height="312.5" rx="13" ry="13"/>
+
+  <!-- 500 mm spec limit line (+10 mm note) -->
+  <line class="spec-limit" x1="545" y1="86" x2="545" y2="427"/>
+  <text class="spec-txt" x="557" y="112">500 mm</text>
+  <text class="spec-txt" x="557" y="124">spec limit</text>
+  <text class="spec-txt" x="557" y="136">(+10 mm)</text>
+
+  <!-- Rear-right LED Matrix Housing (16x32 stacked MAX7219, ~128 x 32 mm footprint) -->
+  <rect class="part-dark" x="392" y="108" width="128" height="30" rx="3"/>
+  <rect class="part" x="401" y="113" width="110" height="20" rx="2"/>
+  <text class="callout-b" x="456" y="126.5" text-anchor="middle">16×32 LED MATRIX</text>
+
+  <!-- Mid-left Sensor, LCD & Speaker Plate -->
+  <rect class="part" x="114" y="122" width="122" height="190" rx="4"/>
+  <!-- Speaker grille (~Ø66 mm) -->
+  <circle class="part-dark" cx="175" cy="158" r="29"/>
+  <circle class="hidden" cx="175" cy="158" r="22"/>
+  <text class="callout-b" x="175" y="156" text-anchor="middle">SPEAKER</text>
+  <text class="callout" x="175" y="167" text-anchor="middle">32 Ω / 2 W</text>
+  <!-- 2.4" ST7789 Heat LCD (~42 x 60 mm) -->
+  <rect class="part-accent" x="148" y="196" width="54" height="38" rx="2"/>
+  <text class="callout-b" x="175" y="213" text-anchor="middle">2.4" LCD</text>
+  <text class="callout" x="175" y="224" text-anchor="middle">ST7789</text>
+  <!-- HC-SR04 Ultrasonic Sensor (45 x 20 mm) -->
+  <rect class="part-dark" x="155" y="246" width="40.5" height="18" rx="2"/>
+  <circle class="part" cx="165.5" cy="255" r="6"/>
+  <circle class="part" cx="184.5" cy="255" r="6"/>
+  <text class="callout" x="175" y="276" text-anchor="middle">HC-SR04 (45×20)</text>
+
+  <!-- Front-left Illuminated Start & Finish Buttons -->
+  <rect class="part" x="114" y="322" width="100" height="58" rx="4"/>
+  <circle class="part-dark" cx="142" cy="351" r="14"/>
+  <circle class="part-dark" cx="186" cy="351" r="14"/>
+  <text class="callout-b" x="142" y="354.5" text-anchor="middle">START</text>
+  <text class="callout-b" x="186" y="354.5" text-anchor="middle">STOP</text>
+
+  <!-- Center 3D-Printed Pan (~Ø175 mm = r=78.75 px) -->
+  <line class="centerline" x1="250" y1="234" x2="412" y2="234"/>
+  <line class="centerline" x1="331" y1="150" x2="331" y2="386"/>
+  <circle class="part-dark" cx="331" cy="234" r="78.8"/>
+  <circle class="part" cx="331" cy="234" r="69.5"/>
+  <!-- 2.9" E-ink Pan Display (79 x 37 mm module, 67 x 29 mm active) -->
+  <rect class="part-accent" x="295.5" y="200" width="71" height="33" rx="2"/>
+  <text class="callout-b" x="331" y="215" text-anchor="middle">2.9" E-INK</text>
+  <text class="callout" x="331" y="226" text-anchor="middle">296×128</text>
+
+  <!-- S51 Spatula Servo + ±22.5° Sweep Arc -->
+  <rect class="part-dark" x="288" y="253" width="21" height="12" rx="1"/>
+  <circle cx="305" cy="259" r="2.2" fill="#c94b1e"/>
+  <path class="sweep" d="M 305 259 L 368 233 A 68 68 0 0 1 368 285 Z"/>
+  <!-- Spatula arm & blade -->
+  <line x1="305" y1="259" x2="365" y2="259" stroke="#172019" stroke-width="3.2" stroke-linecap="round"/>
+  <rect x="358" y="250" width="23" height="18" rx="2" fill="#2c3730" stroke="#172019" stroke-width="1"/>
+  <text class="spec-txt" x="348" y="289" text-anchor="middle">±22.5° sweep</text>
+
+  <!-- Pan Pivot Trunnion, MR106-2RS Bearings & Handle + KW1-103 Limit Switch -->
+  <rect class="part-dark" x="299" y="313" width="64" height="16" rx="2"/>
+  <rect class="part" x="303" y="316" width="9" height="10" rx="1"/>
+  <rect class="part" x="350" y="316" width="9" height="10" rx="1"/>
+  <rect class="part" x="323" y="310" width="16" height="58" rx="4"/>
+  <rect class="part-accent" x="319" y="357" width="24" height="10" rx="1.5"/>
+  <text class="callout" x="331" y="381" text-anchor="middle">KW1-103 flip</text>
+
+  <!-- Treat Chute & Hidden MG995 Servo Gate (Front center-left) -->
+  <rect class="hidden" x="234" y="382" width="44" height="28" rx="2"/>
+  <rect class="part-accent" x="240" y="407" width="32" height="13.5" rx="1.5"/>
+  <text class="callout-b" x="256" y="399" text-anchor="middle">TREAT GATE</text>
+
+  <!-- Right Control Plate: 5 Ingredient Switches + Joystick -->
+  <rect class="part" x="422" y="198" width="110" height="182" rx="4"/>
+  <circle class="part-dark" cx="445" cy="222" r="7.5"/>
+  <circle class="part-dark" cx="445" cy="250" r="7.5"/>
+  <circle class="part-dark" cx="445" cy="278" r="7.5"/>
+  <circle class="part-dark" cx="445" cy="306" r="7.5"/>
+  <circle class="part-dark" cx="445" cy="334" r="7.5"/>
+  <text class="callout" x="460" y="225">1. Protein</text>
+  <text class="callout" x="460" y="253">2. Carb</text>
+  <text class="callout" x="460" y="281">3. Veg</text>
+  <text class="callout" x="460" y="309">4. Spice</text>
+  <text class="callout" x="460" y="337">5. Oil</text>
+  <!-- 2-axis Joystick -->
+  <rect class="part-dark" x="478" y="346" width="34" height="30" rx="3"/>
+  <circle class="part" cx="495" cy="361" r="9"/>
+  <text class="callout-b" x="453" y="365" text-anchor="middle">JOY</text>
+
+  <!-- Leader callouts in Top Plan View -->
+  <polyline class="leader" points="305,259 266,294 242,294" marker-start="url(#dot)"/>
+  <text class="callout" x="240" y="297" text-anchor="end">S51 servo</text>
+
+  <polyline class="leader" points="355,321 372,348 392,348" marker-start="url(#dot)"/>
+  <text class="callout" x="392" y="362" text-anchor="middle">MR106-2RS</text>
+  <text class="callout" x="392" y="373" text-anchor="middle">(Ø6×10×3)</text>
+
+  <polyline class="leader" points="315,157 295,134 275,134" marker-start="url(#dot)"/>
+  <text class="callout" x="295" y="128" text-anchor="middle">3D-printed pan (~Ø175)</text>
+
+  <!-- ==================== 2. FRONT ELEVATION ==================== -->
+  <text class="view-hdr" x="95" y="458">FRONT ELEVATION (510 × 140 mm)</text>
+
+  <!-- Ultrasonic Hand-Hover Zone (shown above sensor with break-line symbol) -->
+  <rect class="hover-zone" x="150" y="476" width="50" height="114"/>
+  <line x1="145" y1="533" x2="205" y2="533" stroke="#1e6c9c" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <text class="dim-txt" x="208" y="489">400 mm max hover</text>
+  <text class="callout" x="208" y="502">30 mm min · ≤ 750 mm spec reach</text>
+  <text class="callout" x="208" y="514">Targets: 100–320 mm (±40 mm band)</text>
+
+  <!-- Main enclosure body (~92 mm / 82.8 px high) -->
+  <rect class="outline" x="95" y="613.2" width="459" height="82.8" rx="4"/>
+  <!-- Raised rear LED matrix housing (reaches 140 mm / 126 px total height) -->
+  <rect class="part-dark" x="392" y="570" width="128" height="43.2" rx="2"/>
+  <rect class="part" x="401" y="576" width="110" height="31" rx="1"/>
+  <text class="callout-b" x="456" y="595" text-anchor="middle">16×32 MATRIX</text>
+
+  <!-- Pan rim & handle profile sitting on deck -->
+  <rect class="part-dark" x="252.2" y="593.2" width="157.6" height="20" rx="2"/>
+  <rect class="part" x="323" y="601" width="16" height="12.2"/>
+  <!-- Buttons & Joystick silhouettes -->
+  <rect class="part-dark" x="132" y="605" width="20" height="8.2"/>
+  <rect class="part-dark" x="176" y="605" width="20" height="8.2"/>
+  <rect class="part-dark" x="488" y="596" width="14" height="17.2"/>
+  <!-- Front Treat Chute Opening -->
+  <rect class="part-accent" x="240" y="644" width="32" height="28" rx="2"/>
+  <text class="callout" x="256" y="683" text-anchor="middle">CHUTE</text>
+
+  <!-- 140 mm overall height dimension (left) -->
+  <line class="ext" x1="388" y1="570" x2="52" y2="570"/>
+  <line class="ext" x1="91" y1="696" x2="52" y2="696"/>
+  <line class="dim" x1="60" y1="572" x2="60" y2="694" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <rect x="38" y="622" width="44" height="22" fill="#fbfaf6"/>
+  <text class="dim-txt" x="60" y="637" text-anchor="middle" transform="rotate(-90 60 633)">140 mm</text>
+
+  <!-- 510 mm width dimension (bottom) -->
+  <line class="ext" x1="95" y1="700" x2="95" y2="730"/>
+  <line class="ext" x1="554" y1="700" x2="554" y2="730"/>
+  <line class="dim" x1="97" y1="722" x2="552" y2="722" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <rect x="297" y="713" width="56" height="16" fill="#fbfaf6"/>
+  <text class="dim-txt" x="325" y="725.5" text-anchor="middle">510 mm</text>
+
+  <!-- ==================== 3. RIGHT SIDE ELEVATION ==================== -->
+  <text class="view-hdr" x="642" y="458">RIGHT SIDE ELEVATION (365 × 140 mm)</text>
+
+  <!-- Main enclosure (365 mm D x ~92 mm H) -->
+  <rect class="outline" x="642" y="613.2" width="328.5" height="82.8" rx="4"/>
+  <!-- Rear LED matrix housing (at rear x: 642+16*0.9=656.4 to 686.4, H=140 mm) -->
+  <rect class="part-dark" x="656.4" y="570" width="30" height="43.2" rx="2"/>
+  <text class="callout" x="692" y="588">LED housing (140 mm max H)</text>
+  <!-- Pan & pivot on deck (front is right side = x 970.5) -->
+  <rect class="part-dark" x="720" y="593.2" width="157.5" height="20" rx="2"/>
+  <rect class="part-accent" x="877.5" y="601" width="34" height="8" rx="2"/>
+  <path class="dim" d="M 915 588 Q 926 599 917 611" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <text class="callout" x="926" y="601">Pan flip</text>
+  <!-- Internal treat chute & MG995 (dashed hidden lines) -->
+  <rect class="hidden" x="920" y="638" width="50.5" height="34"/>
+  <text class="callout" x="895" y="658" text-anchor="end">Treat chute</text>
+
+  <!-- 140 mm height dimension (right) -->
+  <line class="ext" x1="690" y1="570" x2="1008" y2="570"/>
+  <line class="ext" x1="974" y1="696" x2="1008" y2="696"/>
+  <line class="dim" x1="1000" y1="572" x2="1000" y2="694" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <rect x="978" y="622" width="44" height="22" fill="#fbfaf6"/>
+  <text class="dim-txt" x="1000" y="637" text-anchor="middle" transform="rotate(-90 1000 633)">140 mm</text>
+
+  <!-- 365 mm depth dimension (bottom) -->
+  <line class="ext" x1="642" y1="700" x2="642" y2="730"/>
+  <line class="ext" x1="970.5" y1="700" x2="970.5" y2="730"/>
+  <line class="dim" x1="644" y1="722" x2="968.5" y2="722" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <rect x="778" y="713" width="56" height="16" fill="#fbfaf6"/>
+  <text class="dim-txt" x="806" y="725.5" text-anchor="middle">365 mm</text>
+  <text class="callout" x="642" y="744">REAR</text>
+  <text class="callout" x="970.5" y="744" text-anchor="end">FRONT (PLAYER)</text>
+
+  <!-- ==================== 4. SCALE BAR, KEY & NOTES ==================== -->
+  <rect class="thin-frame" x="652" y="48" width="408" height="378" fill="#ffffff"/>
+  <line class="thin-frame" x1="652" y1="112" x2="1060" y2="112"/>
+  <line class="thin-frame" x1="652" y1="322" x2="1060" y2="322"/>
+
+  <!-- Graphic Scale Bar (1 mm = 0.90 px -> 150 mm = 135 px) -->
+  <text class="note-hdr" x="665" y="67">GRAPHIC SCALE (UNIFORM ACROSS ALL 3 VIEWS)</text>
+  <rect x="665" y="78" width="45" height="9" fill="#172019" stroke="#172019"/>
+  <rect x="710" y="78" width="45" height="9" fill="#ffffff" stroke="#172019"/>
+  <rect x="755" y="78" width="45" height="9" fill="#172019" stroke="#172019"/>
+  <text class="mono" x="665" y="100" font-size="9.5">0</text>
+  <text class="mono" x="710" y="100" font-size="9.5" text-anchor="middle">50</text>
+  <text class="mono" x="755" y="100" font-size="9.5" text-anchor="middle">100</text>
+  <text class="mono" x="800" y="100" font-size="9.5" text-anchor="middle">150 mm</text>
+  <text class="callout" x="844" y="87">Third-angle projection</text>
+  <text class="callout" x="844" y="100">Scale: 0.90 px / mm</text>
+
+  <!-- Sub-assembly Key Dimensions -->
+  <text class="note-hdr" x="665" y="132">AS-BUILT ENVELOPE &amp; KEY SUBSYSTEM DIMENSIONS</text>
+  <text class="note-txt" x="665" y="151">• Overall enclosure: 510 mm W × 365 mm D × 140 mm H</text>
+  <text class="note-txt" x="665" y="169">• Laser-cut wood stock: 457.2 × 609.6 × 3.175 mm (18" × 24" × 1/8")</text>
+  <text class="note-txt" x="665" y="187">• 3D-printed pan: ~Ø175 mm OD; MR106-2RS bearings (Ø6 × Ø10 × 3 mm)</text>
+  <text class="note-txt" x="665" y="205">• Pan E-ink (A1): 2.9" (296×128), ~79 × 37 mm PCB / 66.9 × 29.1 mm view</text>
+  <text class="note-txt" x="665" y="223">• Spatula actuator: Smraza S51 servo, ±22.5° sweep (45° total travel)</text>
+  <text class="note-txt" x="665" y="241">• Heat LCD (A7): 2.4" ST7789 (320×240), ~42 × 60 mm module</text>
+  <text class="note-txt" x="665" y="259">• Ultrasonic (HC-SR04): 45 × 20 mm; 30–400 mm hand hover (≤ 750 mm spec)</text>
+  <text class="note-txt" x="665" y="277">• Score/timer display (A5+A6): 16×32 LED matrix (2× 8×32 MAX7219)</text>
+  <text class="note-txt" x="665" y="295">• Treat dispenser: MG995 servo gate at front-left chute (opens ≥ 50 pts)</text>
+  <text class="note-txt" x="665" y="312">• Controls: 5 ingredient toggles, Start/Finish lamps, 2-axis joystick, KW1-103</text>
+
+  <!-- Notes -->
+  <text class="note-hdr" x="665" y="340">NOTES</text>
+  <text class="note-txt" x="665" y="357">1. Overall envelope (510 × 365 × 140 mm) is team-reported; 510 mm exceeds</text>
+  <text class="note-txt" x="665" y="371">   the 500 × 500 × 1000 mm spec footprint by 10 mm and is preserved as built.</text>
+  <text class="note-txt" x="665" y="388">2. Stock thickness, sensor range, sweep, bearing and display dimensions come</text>
+  <text class="note-txt" x="665" y="402">   from datasheets/firmware. Internal subassembly positions are scaled</text>
+  <text class="note-txt" x="665" y="416">   proportionally from the team CAD assembly pending caliper verification.</text>
+
+  <!-- ==================== 5. TITLE BLOCK ==================== -->
+  <rect class="frame" x="20" y="762" width="1060" height="68" fill="#f3f4ee"/>
+  <line class="thin-frame" x1="450" y1="762" x2="450" y2="830"/>
+  <line class="thin-frame" x1="760" y1="762" x2="760" y2="830"/>
+  <line class="thin-frame" x1="940" y1="762" x2="940" y2="830"/>
+  <line class="thin-frame" x1="760" y1="796" x2="1080" y2="796"/>
+
+  <text class="callout" x="36" y="782">ME218a FALL 2026 · KARL'S KITCHEN · TEAM 12</text>
+  <text class="txt" x="36" y="809" font-size="18" font-weight="700">PANIC AT THE PAN — DIMENSIONED LAYOUT</text>
+
+  <text class="callout" x="466" y="782">TEAM MEMBERS</text>
+  <text class="txt" x="466" y="800" font-size="11" font-weight="600">S. K. A. Awuah · P.-Y. Cheng · M. N. Peterson</text>
+  <text class="callout" x="466" y="818">Source: Team CAD + as-built hardware docs</text>
+
+  <text class="callout" x="774" y="784">UNITS</text>
+  <text class="txt" x="844" y="784" font-size="11.5" font-weight="700">MILLIMETERS</text>
+  <text class="callout" x="774" y="818">PROJECTION</text>
+  <text class="txt" x="850" y="818" font-size="11.5" font-weight="700">3RD ANGLE</text>
+
+  <text class="callout" x="954" y="784">DATE</text>
+  <text class="txt" x="998" y="784" font-size="11.5" font-weight="700">2026-11-29</text>
+  <text class="callout" x="954" y="818">SHEET</text>
+  <text class="txt" x="1008" y="818" font-size="11.5" font-weight="700">1 OF 1</text>
+</svg>
