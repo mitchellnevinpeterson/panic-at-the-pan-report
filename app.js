@@ -234,14 +234,19 @@ const services = {
  gamesm: ['PIC1 ES SERVICE · PRIORITY 3', 'Run the round.', 'GameSM owns Welcome, the dish introduction (7.8–10 s), 60-second cooking, Finish eligibility at 30 seconds, the two-phase GameOver end sequence, and 20-second inactivity return to Welcome without reward. Every lifecycle boundary increments a generation stamp so stale events are ignored.', ['Welcome', 'DishIntro', 'CookingEarly', 'CookingFinishable', 'GameOver', 'TimedOut', 'Fault']],
  ingredientsm: ['PIC1 ES SERVICE · PRIORITY 2', 'Add each ingredient once.', 'IngredientSM accepts Protein, Carb, Vegetables, Spice, and Oil once per round after GAME_START. Only ON edges (0–4) count; OFF edges signal activity only. Accepted additions post INGREDIENT_ADDED to ScoreSM and CookSM and queue the icon on ButtonEInk.', ['Locked', 'Ready', 'Fault']],
  cooksm: ['PIC1 ES SERVICE · PRIORITY 1', 'Heat, burn, stir, and flip scoring.', 'CookSM runs a 100 ms COOK_TICK using real elapsed time (capped at 500 ms). Heat within ±4 cm of the newest ingredient target (14/24/32/28/10 cm) earns up to +1 pt/s; 3 s continuous TOO MUCH burns for −10 pts. Circles score +1/−1 against 3/5/0/6/0 targets and KW1-103 flips score +2/−2 against 2/4/1/3/0 targets.', ['Off', 'PanEmpty', 'Cooking', 'Burnt', 'Fault']],
- scoresm: ['PIC1 ES SERVICE · PRIORITY 0', 'One owner for the score.', 'ScoreSM alone updates millipoints and clamps totals at zero. GAME_START latches the round recipe mask (0x1B, 0x1D, or 0x1A); matching ingredients earn +10 and wrong ones cost 10. GAME_END is intentionally ignored so CookSM’s final heat and circles drain before GAME_RESET.', ['Idle', 'Active', 'Fault']],
- stirrer: ['PIC1 POLLED MODULE · 10 MS ADC', 'Turn joystick motion into spoon & circles.', 'Stirrer samples AN4/AN5 every 10 ms, learns rest center automatically, filters X through median-of-3, low-pass, and slew-limited Follower stages to drive the S51 spoon on OC4 (J41 separate 5 V), and counts ±8-sector (45°) stir circles plus sustained activity pushes.', ['Rest learning', '8-sector circles', 'S51 OC4 sweep', 'Home at idle']],
- treat: ['PIC1 POLLED MODULE · MG995 OC2', 'Dispense Gushers cleanly.', 'Treat commands the MG995 gate servo closed (1000 µs) at boot and at every DishIntro. When GameOver reaches the big score with ScoreSM ≥ 50, it opens to 2000 µs, auto-closes 20 s later, and disables OC2 pulses 2.5 s after closing so the gearbox holds without hunting or display flicker.', ['Closed', 'Open (score ≥ 50)', '20 s auto-close', '2.5 s PWM stop']],
- buttoneink: ['PIC1 POLLED MODULE · SPI1 IL0373', 'Put ingredients in the pan.', 'ButtonEInk batches accepted ingredient icons over a 500 ms debounce window and schedules incremental 64-byte/row BenchCanvas writes onto the 296×128 E-ink pan display. Clear frames triggered at GameOver big score or reset always finish before a new round draws.', ['White / idle', '500 ms batch', 'Async refresh', 'Clear before new']],
- pic2: ['PIC2 SUPERLOOP + 2 ISRS', 'Sense inputs, range, LCD, and audio.', 'PIC2 runs a bare-metal superloop polling HC-SR04 echo timing, MCP23S17 switches/lamps (including KW1-103 GPA6 flips), PeerLink frames, and guarded ≤1024 B Soft-SPI ST7789 LCD steps. PeerUart_RxInterrupt (IPL4) buffers UART2 RX bytes and Timer3 HeatAudio_Sample (IPL2, 12.5 kHz) mixes music, sizzle, and burn cues onto OC1.', ['Superloop', 'IPL4 UART2 RX ISR', 'IPL2 12.5 kHz Audio ISR', 'Guarded LCD Step']]
+ scoresm: ['PIC1 ES SERVICE · PRIORITY 0', 'One owner for the score.', 'ScoreSM alone updates millipoints and clamps totals at zero. GAME_START latches the round recipe mask (0x1B, 0x1D, or 0x1A); matching ingredients earn +10 and wrong ones cost 10. GAME_END is intentionally ignored so CookSM’s final heat and circles drain before GAME_RESET.', ['Idle', 'Active', 'Fault']]
 };
 setupTabs($('.service-menu'), tab => {
- const [tag, title, text, states] = services[tab.dataset.service]; const panel = $('#service-panel'); panel.setAttribute('aria-labelledby', tab.id); panel.replaceChildren();
+ const panel = $('#service-panel'); panel.setAttribute('aria-labelledby', tab.id); panel.replaceChildren();
+ if (tab.dataset.service === 'pseudocode') {
+  const label = document.createElement('p'); label.className = 'micro-label'; label.textContent = 'INTEGRATED GAME FLOW & DUAL-PIC PSEUDOCODE';
+  const h3 = document.createElement('h3'); h3.textContent = 'End-to-end control logic.';
+  const pre = document.createElement('pre'); pre.className = 'service-pseudocode'; pre.tabIndex = 0;
+  const code = document.createElement('code'); const tpl = $('#pseudocode-template');
+  code.textContent = tpl ? tpl.content.textContent.trim() : '';
+  pre.append(code); panel.append(label, h3, pre); return;
+ }
+ const [tag, title, text, states] = services[tab.dataset.service];
  const label = document.createElement('p'); label.className = 'micro-label'; label.textContent = tag;
  const h3 = document.createElement('h3'); h3.textContent = title; const p = document.createElement('p'); p.textContent = text; const flow = document.createElement('div'); flow.className = 'state-flow';
  states.forEach((state, i) => { if (i) { const dot = document.createElement('i'); dot.textContent = '·'; dot.setAttribute('aria-hidden', 'true'); flow.append(dot); } const chip = document.createElement('span'); chip.textContent = state; flow.append(chip); }); panel.append(label, h3, p, flow);
@@ -255,16 +260,16 @@ async function openSource(file) {
  activeSource = file.path; $('#source-current').textContent = file.name; $('#source-raw').href = file.path; $('#source-code').textContent = 'Loading source…'; $('#source-status').textContent = 'Loading ' + file.name;
  $$('#source-files button').forEach(b => b.setAttribute('aria-current', String(b.dataset.path === file.path)));
  try { let code = file.content; if (code === undefined) { const response = await fetch(file.path, { signal: sourceController.signal }); if (!response.ok) throw new Error('File unavailable'); code = await response.text(); } $('#source-code').textContent = code; $('#source-status').textContent = file.name + ' loaded'; }
- catch (error) { if (error.name !== 'AbortError') { $('#source-code').textContent = 'This file could not load. Open the raw file or download the full source appendix below.'; $('#source-status').textContent = 'Source could not load'; } }
+ catch (error) { if (error.name !== 'AbortError') { $('#source-code').textContent = 'This file could not load. Open the raw file link above.'; $('#source-status').textContent = 'Source could not load'; } }
 }
 function filterSources() {
- const group = $('#source-group').value; const query = $('#source-search').value.trim().toLowerCase(); const matches = sourceFiles.filter(f => f.group === group && f.label.toLowerCase().includes(query)); const list = $('#source-files'); list.replaceChildren();
+ const group = $('#source-group').value; const query = $('#source-search').value.trim().toLowerCase(); const matches = sourceFiles.filter(f => (group === 'all' || f.group === group) && (f.name.toLowerCase().includes(query) || f.label.toLowerCase().includes(query))); const list = $('#source-files'); list.replaceChildren();
  if (!matches.length) { const p = document.createElement('p'); p.textContent = 'No matching files.'; list.append(p); return; }
  matches.forEach(file => { const b = document.createElement('button'); b.textContent = file.name; b.title = file.label; b.dataset.path = file.path; b.setAttribute('aria-current', String(file.path === activeSource)); b.addEventListener('click', () => openSource(file)); list.append(b); });
 }
 async function initSource() {
- try { const bundled = document.querySelector('#bundled-sources'); if (bundled) sourceFiles = JSON.parse(bundled.textContent); else { const response = await fetch('source-index.json'); if (!response.ok) throw new Error('No source index'); sourceFiles = await response.json(); } filterSources(); const first = sourceFiles.find(f => f.name === 'GameSM.c' && f.group === 'integrated'); if (first) openSource(first); }
- catch { $('#source-files').textContent = 'Use a web server or GitHub Pages for source browsing. The full PDF appendix is always linked above.'; }
+ try { const bundled = document.querySelector('#bundled-sources'); if (bundled) sourceFiles = JSON.parse(bundled.textContent); else { const response = await fetch('source-index.json'); if (!response.ok) throw new Error('No source index'); sourceFiles = await response.json(); } filterSources(); const first = sourceFiles.find(f => f.name === 'GameSM.c') || sourceFiles[0]; if (first) openSource(first); }
+ catch { $('#source-files').textContent = 'Use a web server or GitHub Pages for source browsing.'; }
 }
 $('#source-group').addEventListener('change', filterSources); $('#source-search').addEventListener('input', filterSources); initSource();
 }
