@@ -9,3 +9,6 @@ Team contribution cards and report attribution use equal formatting and alphabet
 Photos/CAD/video, dimensions, purchases, schematics, and grading results document the machine we built. Remaining verification notes cover caliper-verified sub-mechanism coordinates and final reclaimed-part market values.
 
 The browser demo is an illustrative HTML/CSS/JS model with a 60-second round, recipe selection, continuous target-based heat, animated pan flips, simplified ingredient/heat/flip scoring and an LED matrix preview. It omits firmware intro delays, inactivity recovery and joystick-circle scoring. Web Audio is synthesized separately; this is not the actual PIC32 sample stream or a grading simulator.
+
+## December 3 peer-review revision
+The website was updated from team revision 86d16c5. The latest assembly drawing already includes an exploded view and labels MG995, SG90 and MR106-2RS. At the user’s direction, website and schematic model labels follow that CAD; original firmware listings are preserved. Electrical connectivity is unchanged. No missing dimensions or new physical trial results were invented. See PEER-REVIEW.md for the feedback response.

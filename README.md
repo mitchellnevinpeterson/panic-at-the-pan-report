@@ -101,3 +101,12 @@ Keep existing course/framework comments and attribution. No new blanket license 
 - Final revised report: December 4, 2026, 5 p.m.
 
 The website must be published and its URL submitted; a local preview or ZIP alone is not the final hosted submission.
+
+## Current page structure (December 3 peer review)
+- index.html: introduction, ordered entry links and equal team credits.
+- function.html: concise one-page function story.
+- demo.html: instructions followed by the interactive pan/LED demo.
+- video.html: physical hardware demonstration.
+- system.html, mechanical.html, fsm.html, bom.html, wisdom.html: the team’s technical report.
+
+Edit templates/*.html, app.js and style.css, then run python3 build_portable.py. Diagram labels in authored pages follow the latest CAD; source listings retain their original bytes. See PEER-REVIEW.md for feedback decisions.

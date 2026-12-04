@@ -280,3 +280,51 @@ if (lightbox) {
  $('.lightbox-close').addEventListener('click', () => lightbox.close());
  lightbox.addEventListener('click', event => { if (event.target === lightbox) { const r = lightbox.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) lightbox.close(); } });
 }
+
+// Native dialog with an image surface: drawings stay on white paper, and
+// readers can inspect one labeled subsystem at a time without a PDF plug-in.
+const reader = $('#document-reader');
+if (reader) {
+ const viewport = $('#reader-viewport'), picture = $('#reader-image'), choice = $('#reader-choice');
+ const entries = [...new Map($$('[data-document]').map(button => [button.dataset.document, {path:button.dataset.document,title:button.closest('details')?.querySelector('summary span')?.textContent || button.dataset.title || button.getAttribute('aria-label') || 'Drawing'}])).values()];
+ let zoom = 1, fitScale = 1, returnFocus = null, dragging = null;
+ for (const entry of entries) {const option=document.createElement('option');option.value=entry.path;option.textContent=entry.title;choice.append(option);}
+ function resizePicture(preserve=true) {
+  const x=(viewport.scrollLeft+viewport.clientWidth/2)/Math.max(1,picture.width), y=(viewport.scrollTop+viewport.clientHeight/2)/Math.max(1,picture.height);
+  picture.style.width=`${picture.naturalWidth*fitScale*zoom}px`;
+  picture.style.height=`${picture.naturalHeight*fitScale*zoom}px`;
+  $('#reader-zoom').textContent=`${Math.round(zoom*100)}%`;
+  $('#reader-out').disabled=zoom<=1;$('#reader-in').disabled=zoom>=8;
+  viewport.scrollLeft=preserve?x*picture.width-viewport.clientWidth/2:0;
+  viewport.scrollTop=preserve?y*picture.height-viewport.clientHeight/2:0;
+ }
+ function fit() {
+  if(!picture.naturalWidth)return;
+  fitScale=Math.min((viewport.clientWidth-24)/picture.naturalWidth,(viewport.clientHeight-24)/picture.naturalHeight);
+  zoom=1;resizePicture(false);
+ }
+ function selectDrawing(path) {
+  const entry=entries.find(e=>e.path===path);if(!entry)return;
+  choice.value=path;$('#reader-title').textContent=entry.title;picture.alt=entry.title;
+  $('#reader-original').href=path;picture.onload=fit;picture.src=path;
+  if(picture.complete&&picture.naturalWidth)fit();
+ }
+ $$('[data-document]').forEach(button=>button.addEventListener('click',()=>{returnFocus=button;reader.showModal();selectDrawing(button.dataset.document);}));
+ $('#reader-close').addEventListener('click',()=>reader.close());
+ reader.addEventListener('close',()=>{dragging=null;returnFocus?.focus({preventScroll:true});});
+ choice.addEventListener('change',()=>selectDrawing(choice.value));
+ $('#reader-in').addEventListener('click',()=>{zoom=Math.min(8,zoom*1.5);resizePicture();});
+ $('#reader-out').addEventListener('click',()=>{zoom=Math.max(1,zoom/1.5);resizePicture();});
+ $('#reader-fit').addEventListener('click',fit);
+ viewport.addEventListener('keydown',event=>{
+  const moves={ArrowLeft:[-90,0],ArrowRight:[90,0],ArrowUp:[0,-90],ArrowDown:[0,90]};
+  if(moves[event.key]){event.preventDefault();viewport.scrollBy(...moves[event.key]);}
+  else if(event.key==='+'||event.key==='='){event.preventDefault();$('#reader-in').click();}
+  else if(event.key==='-'){event.preventDefault();$('#reader-out').click();}
+  else if(event.key==='Home'){event.preventDefault();fit();}
+ });
+ viewport.addEventListener('pointerdown',event=>{if(event.pointerType!=='mouse'||event.button!==0)return;event.preventDefault();viewport.focus();dragging={x:event.clientX,y:event.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};viewport.setPointerCapture(event.pointerId);viewport.classList.add('dragging');});
+ viewport.addEventListener('pointermove',event=>{if(!dragging)return;viewport.scrollLeft=dragging.left+dragging.x-event.clientX;viewport.scrollTop=dragging.top+dragging.y-event.clientY;});
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])viewport.addEventListener(type,()=>{dragging=null;viewport.classList.remove('dragging');});
+ addEventListener('resize',()=>{if(reader.open)fit();});
+}

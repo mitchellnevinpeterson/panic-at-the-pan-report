@@ -17,7 +17,7 @@ def inline_image(match):
  if not p.is_file(): raise FileNotFoundError(path)
  mime=mimetypes.guess_type(path)[0] or 'application/octet-stream'
  return f'{key}="data:{mime};base64,{base64.b64encode(p.read_bytes()).decode()}"'
-for name in ['index.html','system.html','mechanical.html','fsm.html','bom.html','wisdom.html','function.html']:
+for name in ['index.html','system.html','mechanical.html','fsm.html','bom.html','wisdom.html','function.html','demo.html','video.html']:
  html=(ROOT/'templates'/name).read_text()
  has_app='<script src="app.js" defer></script>' in html
  html=re.sub(r'<link rel="stylesheet" href="style.css">','<style>'+css+'</style>',html)
